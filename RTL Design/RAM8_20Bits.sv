@@ -15,7 +15,8 @@ module ram8_20bit (
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            for (i = 0; i < 8; i++) mem[i] <= 20'b0;
+            for (i = 0; i < 8; i++) 
+                mem[i] <= 20'b0;
         end else if (load) begin
             mem[address] <= in;
         end
